@@ -25,7 +25,7 @@ $this->params['breadcrumbs'] = [['label' => $this->title]];
             </div>
         </div>
 
-        <?php if (Yii::$app->user->can('gerirRoles')): ?>
+        <?php if (Yii::$app->user->can('readUtilizadores')): ?>
             <article class="dashboard-action-card">
                 <div class="dashboard-action-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
                 <div class="dashboard-action-copy">

@@ -43,7 +43,7 @@ $identity = Yii::$app->user->identity;
                         'label' => 'Utilizadores',
                         'icon' => 'users',
                         'url' => ['/user/index'],
-                        'visible' => Yii::$app->user->can('gerirRoles'),
+                        'visible' => Yii::$app->user->can('readUtilizadores'),
                     ],
                 ],
             ]) ?>

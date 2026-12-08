@@ -18,7 +18,10 @@ class UserController extends Controller
             'access' => [
                 'class' => AccessControl::class,
                 'rules' => [
-                    ['allow' => true, 'roles' => ['gerirRoles']],
+                    ['actions' => ['index', 'view'], 'allow' => true, 'roles' => ['readUtilizadores']],
+                    ['actions' => ['create'], 'allow' => true, 'roles' => ['createUtilizadores']],
+                    ['actions' => ['update'], 'allow' => true, 'roles' => ['updateUtilizadores']],
+                    ['actions' => ['delete', 'restore'], 'allow' => true, 'roles' => ['deleteUtilizadores']],
                 ],
             ],
             'verbs' => [
