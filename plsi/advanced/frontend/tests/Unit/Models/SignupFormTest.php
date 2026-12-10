@@ -6,6 +6,7 @@ namespace frontend\tests\Unit\Models;
 
 use Codeception\Test\Unit;
 use common\fixtures\UserFixture;
+use common\models\Empresa;
 use common\models\User;
 use frontend\models\SignupForm;
 use frontend\tests\Support\UnitTester;
@@ -34,20 +35,32 @@ final class SignupFormTest extends Unit
                 'username' => 'some_username',
                 'email' => 'some_email@example.com',
                 'password' => 'some_password',
+                'nome_empresa' => 'Empresa de Teste',
+                'nif' => 'PT123456789',
+                'morada_fiscal' => 'Rua de Teste, 1',
             ],
         );
 
         $user = $model->signup(Yii::$app->mailer, Yii::$app->params['supportEmail'], Yii::$app->name);
-
         verify($user)->notEmpty();
 
         /** @var User $user */
         $user = $this->tester->grabRecord(
-            User::class, 
+            User::class,
             [
                 'username' => 'some_username',
                 'email' => 'some_email@example.com',
                 'status' => User::STATUS_INACTIVE,
+            ],
+        );
+
+        $this->tester->seeRecord(
+            Empresa::class,
+            [
+                'user_id' => $user->id,
+                'nome_empresa' => 'Empresa de Teste',
+                'nif' => 'PT123456789',
+                'morada_fiscal' => 'Rua de Teste, 1',
             ],
         );
 
@@ -73,6 +86,9 @@ final class SignupFormTest extends Unit
                 'username' => 'troy.becker',
                 'email' => 'nicolas.dianna@hotmail.com',
                 'password' => 'some_password',
+                'nome_empresa' => 'Empresa de Teste',
+                'nif' => 'PT987654321',
+                'morada_fiscal' => 'Rua de Teste, 2',
             ],
         );
 

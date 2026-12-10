@@ -43,7 +43,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="text-center mb-4">
                         <div class="d-md-none mb-3"><span class="h4 text-primary"><i class="fas fa-hand-holding-water me-2"></i>Watertrack</span></div>
                         <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">Preencha os campos para começar.</p>
+                        <p class="text-body-secondary small">Crie o acesso e registe os dados da sua empresa.</p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'form-signup']); ?>
@@ -80,6 +80,44 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 'placeholder' => 'Palavra-passe',
                             ],
                         ])->passwordInput()->label('Palavra-passe', $labelOptions) ?>
+                    </div>
+
+                    <div class="border-top pt-4 mb-4">
+                        <h2 class="h5 fw-bold">Dados da empresa cliente</h2>
+                        <p class="text-body-secondary small">Estes dados associam a sua conta à empresa para gerir subscrições e faturas.</p>
+
+                        <div class="mb-3">
+                            <?= $form->field($model, 'nome_empresa', [
+                                'options' => ['class' => 'mb-0'],
+                                'template' => sprintf($htmlIcon, '&#127970;'),
+                                'inputOptions' => [
+                                    'class' => 'form-control',
+                                    'placeholder' => 'Nome legal da empresa',
+                                ],
+                            ])->textInput(['maxlength' => true])->label('Nome da empresa', $labelOptions) ?>
+                        </div>
+
+                        <div class="mb-3">
+                            <?= $form->field($model, 'nif', [
+                                'options' => ['class' => 'mb-0'],
+                                'template' => sprintf($htmlIcon, '&#35;'),
+                                'inputOptions' => [
+                                    'class' => 'form-control',
+                                    'placeholder' => 'NIF',
+                                ],
+                            ])->textInput(['maxlength' => true])->label('NIF', $labelOptions) ?>
+                        </div>
+
+                        <div class="mb-3">
+                            <?= $form->field($model, 'morada_fiscal', [
+                                'options' => ['class' => 'mb-0'],
+                                'template' => sprintf($htmlIcon, '&#127968;'),
+                                'inputOptions' => [
+                                    'class' => 'form-control',
+                                    'placeholder' => 'Morada fiscal completa',
+                                ],
+                            ])->textInput(['maxlength' => true])->label('Morada fiscal', $labelOptions) ?>
+                        </div>
                     </div>
 
                     <div class="d-grid">

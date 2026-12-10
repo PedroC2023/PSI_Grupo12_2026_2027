@@ -1,0 +1,465 @@
+.client-subscription-page {
+    --client-accent: #3a9cbd;
+    --client-accent-dark: #287e9b;
+    --client-muted: #64748b;
+    --client-border: var(--bs-border-color, #dce4ea);
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.5rem 0 3rem;
+}
+
+.client-subscription-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    color: #fff;
+    background: linear-gradient(125deg, #287e9b, #40b3d8 65%, #83c933);
+    border-radius: 1.1rem;
+    box-shadow: 0 12px 32px rgba(40, 126, 155, .18);
+}
+
+.client-subscription-hero h1 {
+    margin: .15rem 0 .45rem;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 700;
+}
+
+.client-subscription-hero p:last-child {
+    margin: 0;
+    opacity: .9;
+}
+
+.client-subscription-eyebrow {
+    margin: 0;
+    color: var(--client-accent);
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.client-subscription-hero .client-subscription-eyebrow {
+    color: rgba(255, 255, 255, .82);
+}
+
+.client-subscription-hero-icon {
+    display: grid;
+    flex: 0 0 4.5rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, .14);
+    font-size: 1.9rem;
+}
+
+.client-subscription-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .55rem;
+}
+
+.client-subscription-hero-actions .btn {
+    white-space: nowrap;
+}
+
+.client-billing-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    margin-bottom: 1.5rem;
+    padding: .9rem 1rem;
+    color: #24576a;
+    background: #eaf6fa;
+    border-left: 4px solid var(--client-accent);
+    border-radius: .45rem;
+}
+
+.client-billing-notice i {
+    margin-top: .2rem;
+}
+
+.client-subscription-current,
+.client-subscription-empty,
+.client-invoice-summary {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--client-border);
+    border-radius: 1rem;
+    box-shadow: 0 5px 22px rgba(22, 43, 62, .06);
+}
+
+.client-subscription-current-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.client-subscription-current-heading h2 {
+    margin: .35rem 0 .6rem;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.client-subscription-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.client-subscription-price strong {
+    color: var(--client-accent-dark);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.client-subscription-price span,
+.client-plan-period-price,
+.client-plan-description {
+    color: var(--client-muted);
+    font-size: .88rem;
+}
+
+.client-subscription-state,
+.client-payment-state {
+    display: inline-flex;
+    align-items: center;
+    padding: .3rem .65rem;
+    border-radius: 99px;
+    background: #eaf6ed;
+    color: #287346;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.client-subscription-state--pendente,
+.client-payment-state--pendente {
+    color: #805d12;
+    background: #fff4d6;
+}
+
+.client-subscription-state--suspensa,
+.client-payment-state--atrasada {
+    color: #a44231;
+    background: #ffebe7;
+}
+
+.client-subscription-state--cancelada,
+.client-subscription-state--expirada,
+.client-payment-state--cancelada {
+    color: #5e6872;
+    background: #edf0f2;
+}
+
+.client-subscription-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 1.5rem 0 1rem;
+}
+
+.client-subscription-details div {
+    min-width: 0;
+}
+
+.client-subscription-details dt {
+    margin-bottom: .2rem;
+    color: var(--client-muted);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.client-subscription-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.client-meter-usage {
+    height: .55rem;
+    overflow: hidden;
+    background: #e7edf1;
+    border-radius: 99px;
+}
+
+.client-meter-usage div {
+    height: 100%;
+    background: linear-gradient(90deg, var(--client-accent), #83c933);
+    border-radius: inherit;
+}
+
+.client-renewal-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--client-border);
+}
+
+.client-renewal-note {
+    margin: 1rem 0 0;
+    color: var(--client-muted);
+}
+
+.client-subscription-empty {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.client-subscription-empty > i {
+    color: var(--client-accent);
+    font-size: 2rem;
+}
+
+.client-subscription-empty h2 {
+    margin: 0 0 .4rem;
+    font-size: 1.3rem;
+}
+
+.client-subscription-empty p {
+    margin: 0;
+    color: var(--client-muted);
+}
+
+.client-subscription-section {
+    margin-top: 2.4rem;
+}
+
+.client-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.client-section-heading h2 {
+    margin: .35rem 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.client-section-heading p:last-child {
+    margin: 0;
+    color: var(--client-muted);
+}
+
+.client-plan-form {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--client-border);
+    border-radius: 1rem;
+    background: var(--bs-body-bg, #fff);
+}
+
+.client-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: .9rem;
+}
+
+.client-plan-option {
+    position: relative;
+    display: flex;
+    min-height: 190px;
+    flex-direction: column;
+    gap: .35rem;
+    padding: 1rem;
+    cursor: pointer;
+    border: 1px solid var(--client-border);
+    border-radius: .85rem;
+    background: var(--bs-body-bg, #fff);
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.client-plan-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--client-accent);
+}
+
+.client-plan-option:has(.client-plan-radio:checked) {
+    border: 2px solid var(--client-accent);
+    box-shadow: 0 0 0 3px rgba(58, 156, 189, .12);
+}
+
+.client-plan-radio {
+    position: absolute;
+    top: .85rem;
+    right: .85rem;
+    accent-color: var(--client-accent);
+}
+
+.client-plan-name {
+    padding-right: 1.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.client-plan-monthly {
+    color: var(--client-accent-dark);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.client-plan-monthly small {
+    color: var(--client-muted);
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+.client-plan-limit {
+    color: var(--bs-body-color);
+    font-size: .9rem;
+}
+
+.client-plan-description {
+    margin-top: .35rem;
+}
+
+.client-counter-picker {
+    margin: 1.5rem 0 1rem;
+    padding: 1rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--client-border);
+}
+
+.client-counter-picker legend {
+    float: none;
+    width: auto;
+    margin-bottom: .85rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.client-counter-picker legend span {
+    color: var(--client-muted);
+    font-size: .82rem;
+    font-weight: 400;
+}
+
+.client-counter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: .6rem;
+}
+
+.client-counter-option {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .75rem;
+    border: 1px solid var(--client-border);
+    border-radius: .65rem;
+    cursor: pointer;
+}
+
+.client-counter-option .form-check-input {
+    margin-top: .3rem;
+    flex: 0 0 auto;
+}
+
+.client-counter-option span {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.client-counter-option small {
+    overflow-wrap: anywhere;
+    color: var(--client-muted);
+}
+
+.client-plan-change-note {
+    margin: 1rem 0;
+    color: var(--client-muted);
+    font-size: .9rem;
+}
+
+.client-subscription-submit {
+    min-width: 220px;
+}
+
+.client-invoice-table-wrap,
+.client-invoice-history .grid-view {
+    overflow-x: auto;
+}
+
+.client-invoice-table {
+    margin-bottom: 0;
+}
+
+.client-invoice-table th {
+    white-space: nowrap;
+    color: var(--client-muted);
+    font-size: .82rem;
+}
+
+.client-invoice-link {
+    color: var(--client-accent-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.client-invoice-link:hover {
+    text-decoration: underline;
+}
+
+.client-invoice-summary h2 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+[data-bs-theme="dark"] .client-billing-notice {
+    color: #c4e7f2;
+    background: #19333d;
+}
+
+[data-bs-theme="dark"] .client-plan-option,
+[data-bs-theme="dark"] .client-plan-form,
+[data-bs-theme="dark"] .client-counter-option {
+    background: var(--bs-body-bg);
+}
+
+@media (max-width: 767.98px) {
+    .client-subscription-page {
+        padding-top: 1rem;
+    }
+
+    .client-subscription-hero {
+        align-items: flex-start;
+    }
+
+    .client-subscription-hero-icon {
+        display: none;
+    }
+
+    .client-subscription-hero-actions {
+        justify-content: flex-start;
+    }
+
+    .client-subscription-current-heading,
+    .client-renewal-action {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .client-subscription-price {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .client-subscription-empty {
+        align-items: flex-start;
+    }
+
+    .client-subscription-submit {
+        width: 100%;
+    }
+}

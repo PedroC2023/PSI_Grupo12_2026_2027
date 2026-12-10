@@ -219,6 +219,34 @@ Or with Docker:
 docker compose exec frontend php /app/yii migrate
 ```
 
+### Subscrições e faturação da plataforma
+
+Após aplicar as migrações, atualize as permissões do back-office com `php yii rbac/init`.
+Na área **Subscrições e faturação**, crie os planos com os preços reais e limites de contadores
+da empresa antes de criar subscrições. O preço e o limite contratado ficam guardados no contrato.
+As faturas e os pagamentos desta área dizem respeito apenas à subscrição da plataforma; o
+consumo de água continua a ser faturado pela empresa fornecedora.
+
+As faturas de subscrição são geradas em PDF na compra e renovação e guardadas fora da pasta
+pública em `backend/runtime/subscription-invoices`. Para ativar a geração, configure os dados
+reais da entidade emissora em `common/config/params-local.php`:
+
+```php
+return [
+    'billingIssuer' => [
+        'name' => 'Nome legal real da entidade',
+        'taxId' => 'NIF real',
+        'address' => 'Morada fiscal real',
+        'email' => 'Email de faturação opcional',
+    ],
+];
+```
+
+Substitua todos os exemplos pelos dados reais da entidade. As ações autenticadas permitem
+visualizar e descarregar PDFs; faturas históricas sem PDF são geradas quando forem consultadas.
+A geração faz parte da transação da compra/renovação: sem os dados do emissor ou se ocorrer um
+erro ao criar o PDF, a operação não é concluída.
+
 **NOTES:**
 - Yii won't create the database for you, this has to be done manually before you can access it.
   When using Docker, the MySQL service creates the database automatically.

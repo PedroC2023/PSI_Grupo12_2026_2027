@@ -37,6 +37,7 @@ class RbacController extends Controller
             'updateEmpresas'      => 'Ativar/bloquear empresas clientes',
             'updateConfiguracao'  => 'Definir o mínimo de leituras anuais',
             'readLogs'            => 'Consultar o log de atividade',
+            'manageSubscricoes'   => 'Gerir subscrições e faturação da plataforma',
             // gestor
             'createAtribuicoes'   => 'Atribuir moderador a contador',
             'readAtribuicoes'     => 'Ler atribuições',
@@ -129,6 +130,7 @@ class RbacController extends Controller
         $auth->addChild($admin, $p['updateEmpresas']);
         $auth->addChild($admin, $p['updateConfiguracao']);
         $auth->addChild($admin, $p['readLogs']);
+        $auth->addChild($admin, $p['manageSubscricoes']);
         // supervisão global (só leitura)
         $auth->addChild($admin, $p['readZonas']);
         $auth->addChild($admin, $p['readContadores']);

@@ -49,5 +49,21 @@ $this->params['breadcrumbs'] = [['label' => $this->title]];
                 </div>
             </article>
         <?php endif; ?>
+
+        <?php if (Yii::$app->user->can('manageSubscricoes')): ?>
+            <article class="dashboard-action-card">
+                <div class="dashboard-action-icon"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i></div>
+                <div class="dashboard-action-copy">
+                    <h4>Subscrições e faturação</h4>
+                    <p>Gira planos, limites de contadores, faturas da plataforma e pagamentos.</p>
+                </div>
+                <div class="dashboard-action-links">
+                    <?= Html::a('Abrir gestão <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>', ['/subscription/index'], [
+                        'class' => 'btn dashboard-primary-button',
+                        'encode' => false,
+                    ]) ?>
+                </div>
+            </article>
+        <?php endif; ?>
     </section>
 </div>
