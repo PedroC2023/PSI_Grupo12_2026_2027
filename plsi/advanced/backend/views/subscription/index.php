@@ -6,6 +6,7 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
+
 /** @var yii\web\View $this */
 /** @var backend\models\SubscriptionSearch $subscriptionSearch */
 /** @var backend\models\InvoiceSearch $invoiceSearch */
@@ -165,8 +166,8 @@ $paymentStates = [
                     'class' => 'yii\grid\ActionColumn',
                     'header' => 'Ações',
                     'template' => '{view} {update} {cancel}',
-                    'urlCreator' => static function (string $action, Subscricao $model): array {
-                        return [$action, 'id' => $model->id];
+                    'urlCreator' => static function (string $action, Subscricao $model): string {
+                        return Url::toRoute([$action, 'id' => $model->id]);
                     },
                     'buttons' => [
                         'view' => static fn(string $url): string => Html::a('Ver', $url, ['class' => 'btn btn-sm user-action-button']),
