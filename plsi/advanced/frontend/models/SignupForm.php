@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use common\models\Empresa;
 use common\models\User;
 use Yii;
 use yii\base\Model;
@@ -17,6 +18,9 @@ class SignupForm extends Model
     public string $username = '';
     public string $email = '';
     public string $password = '';
+    public string $nome_empresa = '';
+    public string $nif = '';
+    public string $morada_fiscal = '';
     /**
      * {@inheritdoc}
      */
@@ -36,6 +40,18 @@ class SignupForm extends Model
 
             ['password', 'required'],
             ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],
+
+            [['nome_empresa', 'nif', 'morada_fiscal'], 'trim'],
+            [['nome_empresa', 'nif', 'morada_fiscal'], 'required'],
+            ['nome_empresa', 'string', 'max' => 150],
+            ['nif', 'string', 'max' => 20],
+            [
+                'nif',
+                'unique',
+                'targetClass' => Empresa::class,
+                'message' => 'Este NIF já está associado a uma empresa.',
+            ],
+            ['morada_fiscal', 'string', 'max' => 255],
         ];
     }
 
@@ -48,6 +64,9 @@ class SignupForm extends Model
             'username' => 'Nome de utilizador',
             'email' => 'E-mail',
             'password' => 'Palavra-passe',
+            'nome_empresa' => 'Nome da empresa',
+            'nif' => 'NIF',
+            'morada_fiscal' => 'Morada fiscal',
         ];
     }
 
@@ -79,26 +98,43 @@ class SignupForm extends Model
         $transaction = Yii::$app->db->beginTransaction();
 
         try {
-        if (!$user->save()) {
-            $transaction->rollBack();
-            return null;
-        }
+            if (!$user->save()) {
+                $transaction->rollBack();
+                return null;
+            }
 
-        // Atribuir o role por defeito a quem se regista no front-office
-        $auth = Yii::$app->authManager;
-        $role = $auth->getRole('cliente');
-        if ($role === null) {
-            throw new \RuntimeException("O role 'cliente' não existe.");
-        }
-        $auth->assign($role, $user->getId());
+            $company = new Empresa([
+                'user_id' => $user->getId(),
+                'nome_empresa' => $this->nome_empresa,
+                'nif' => $this->nif,
+                'morada_fiscal' => $this->morada_fiscal,
+            ]);
+            if (!$company->save()) {
+                foreach ($company->getErrors() as $attribute => $attributeErrors) {
+                    foreach ($attributeErrors as $error) {
+                        $formAttribute = $attribute === 'user_id' ? 'nome_empresa' : $attribute;
+                        $this->addError($formAttribute, $error);
+                    }
+                }
+                $transaction->rollBack();
+                return null;
+            }
 
-        $transaction->commit();
+            // Atribuir o role por defeito a quem se regista no front-office.
+            $auth = Yii::$app->authManager;
+            $role = $auth->getRole('cliente');
+            if ($role === null) {
+                throw new \RuntimeException("O role 'cliente' não existe.");
+            }
+            $auth->assign($role, $user->getId());
+
+            $transaction->commit();
         } catch (\Throwable $e) {
-        $transaction->rollBack();
-        throw $e;
+            $transaction->rollBack();
+            throw $e;
         }
 
-       return $this->sendEmail($mailer, $user, $supportEmail, $appName);
+        return $this->sendEmail($mailer, $user, $supportEmail, $appName);
     }
 
     /**

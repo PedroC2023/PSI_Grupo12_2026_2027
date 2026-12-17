@@ -37,6 +37,7 @@ $route = Yii::$app->controller->route;
                     <a href="<?= Url::to(['/site/signup']) ?>" class="nav-item nav-link <?= $route === 'site/signup' ? 'active' : '' ?>">Criar conta</a>
                     <a href="<?= Url::to(['/site/login']) ?>" class="nav-item nav-link <?= $route === 'site/login' ? 'active' : '' ?>">Área de cliente</a>
                 <?php else: ?>
+                    <a href="<?= Url::to(['/subscription/index']) ?>" class="nav-item nav-link <?= str_starts_with($route, 'subscription/') ? 'active' : '' ?>">A minha subscrição</a>
                     <?= Html::a(
                         'Terminar sessão (' . Html::encode(Yii::$app->user->identity?->username) . ')',
                         ['/site/logout'],

@@ -1095,3 +1095,336 @@ body.hold-transition {
         padding: 1.5rem;
     }
 }
+
+/* Subscription management */
+.subscription-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.subscription-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.subscription-summary-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-height: 132px;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid #e8edf4;
+    border-radius: .75rem;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(27, 44, 72, .04);
+}
+
+.subscription-summary-card span {
+    color: #64748b;
+    font-size: .88rem;
+}
+
+.subscription-summary-card strong {
+    color: #172b4d;
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+.subscription-summary-card > i {
+    position: absolute;
+    right: 1.35rem;
+    bottom: 1.2rem;
+    color: #dcecf2;
+    font-size: 2rem;
+}
+
+.subscription-table-card .backend-card-heading {
+    margin-bottom: 1rem;
+}
+
+.subscription-filter-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.4fr) minmax(160px, 1fr) minmax(150px, .8fr) auto auto;
+    gap: .6rem;
+    margin-bottom: 1rem;
+}
+
+.subscription-filter-form .form-control {
+    min-height: 40px;
+    border-color: #e2e8f0;
+}
+
+.subscription-table {
+    min-width: 760px;
+}
+
+.subscription-table-card .table-responsive,
+.subscription-table-card .grid-view {
+    overflow-x: auto;
+}
+
+.subscription-state {
+    display: inline-flex;
+    align-items: center;
+    padding: .3rem .6rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.subscription-state--ativa,
+.subscription-state--paga {
+    color: #176b44;
+    background: #e5f6ec;
+}
+
+.subscription-state--pendente,
+.subscription-state--atrasada {
+    color: #925b0b;
+    background: #fff3d6;
+}
+
+.subscription-state--suspensa,
+.subscription-state--cancelada {
+    color: #8a3840;
+    background: #fde9eb;
+}
+
+.subscription-state--expirada {
+    color: #536176;
+    background: #edf1f5;
+}
+
+.meter-usage {
+    min-width: 90px;
+}
+
+.meter-usage strong {
+    display: block;
+    margin-bottom: .35rem;
+    color: #334155;
+    font-size: .82rem;
+}
+
+.meter-usage .progress {
+    height: 5px;
+    background: #e9eff4;
+}
+
+.meter-usage .progress-bar {
+    background: #40a5c4;
+}
+
+.subscription-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.subscription-detail-card h3 {
+    margin: 0 0 1.1rem;
+    color: #20304a;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.subscription-details {
+    display: grid;
+    grid-template-columns: minmax(145px, .8fr) minmax(0, 1.2fr);
+    gap: .8rem 1rem;
+    margin: 0;
+}
+
+.subscription-details dt {
+    color: #64748b;
+    font-size: .88rem;
+    font-weight: 500;
+}
+
+.subscription-details dd {
+    margin: 0;
+    color: #26364f;
+    font-size: .9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.subscription-counter-list {
+    display: grid;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.subscription-counter-list li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem;
+    border: 1px solid #edf1f5;
+    border-radius: .6rem;
+}
+
+.subscription-counter-list li > span:last-child {
+    display: grid;
+    gap: .15rem;
+}
+
+.subscription-counter-list small {
+    color: #64748b;
+}
+
+.subscription-counter-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: .55rem;
+    color: #2785a4;
+    background: #eaf6fa;
+}
+
+.subscription-form-card {
+    max-width: 850px;
+}
+
+.subscription-plan-note,
+.subscription-billing-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .9rem 1rem;
+    border: 1px solid #d5eaf1;
+    border-radius: .6rem;
+    color: #315b6b;
+    background: #f0f9fc;
+    font-size: .88rem;
+}
+
+.subscription-plan-note {
+    margin: .25rem 0 1.4rem;
+}
+
+.subscription-plan-note i,
+.subscription-billing-notice i {
+    margin-top: .15rem;
+    color: #3289a5;
+}
+
+.subscription-meter-picker {
+    margin-bottom: 1.25rem;
+}
+
+.subscription-meter-picker-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .7rem;
+}
+
+.subscription-meter-picker-heading p {
+    margin: .25rem 0 0;
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.subscription-meter-picker-heading > span {
+    color: #2785a4;
+    font-size: .84rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.subscription-counter-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    padding: .8rem;
+    border: 1px solid #e2e8f0;
+    border-radius: .6rem;
+    background: #fbfcfe;
+}
+
+.subscription-counter-option {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    min-width: 0;
+    margin: 0;
+    padding: .55rem;
+    border-radius: .4rem;
+    cursor: pointer;
+}
+
+.subscription-counter-option:hover {
+    background: #eef7fa;
+}
+
+.subscription-counter-option .form-check-input {
+    flex: 0 0 auto;
+    margin: .2rem 0 0;
+}
+
+.subscription-counter-label {
+    color: #334155;
+    font-size: .86rem;
+    overflow-wrap: anywhere;
+}
+
+.subscription-empty-counters {
+    grid-column: 1 / -1;
+    margin: .25rem;
+    color: #64748b;
+    font-size: .88rem;
+}
+
+.subscription-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 991.98px) {
+    .subscription-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .subscription-filter-form .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .subscription-summary,
+    .subscription-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subscription-summary-card {
+        min-height: 112px;
+    }
+
+    .subscription-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .subscription-details {
+        grid-template-columns: minmax(120px, .8fr) minmax(0, 1.2fr);
+    }
+
+    .subscription-counter-options {
+        grid-template-columns: 1fr;
+    }
+
+    .subscription-meter-picker-heading {
+        flex-direction: column;
+    }
+}

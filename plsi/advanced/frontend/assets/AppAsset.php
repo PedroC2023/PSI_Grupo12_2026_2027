@@ -19,6 +19,7 @@ class AppAsset extends AssetBundle
         'lib/lightbox/css/lightbox.min.css',
         'css/bootstrap.min.css',
         'css/style.css',
+        'css/subscription.css',
     ];
     public $js = [
         // Apenas scripts locais da pasta frontend/web/

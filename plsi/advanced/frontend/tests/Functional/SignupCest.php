@@ -18,11 +18,14 @@ final class SignupCest
     public function signupWithEmptyFields(FunctionalTester $I): void
     {
         $I->see('Criar conta', 'h1');
-        $I->see('Preencha os campos para começar.');
+        $I->see('Crie o acesso e registe os dados da sua empresa.');
         $I->submitForm($this->formId, []);
         $I->seeValidationError('“Nome de utilizador” não pode ficar em branco.');
         $I->seeValidationError('“E-mail” não pode ficar em branco.');
         $I->seeValidationError('“Palavra-passe” não pode ficar em branco.');
+        $I->seeValidationError('“Nome da empresa” não pode ficar em branco.');
+        $I->seeValidationError('“NIF” não pode ficar em branco.');
+        $I->seeValidationError('“Morada fiscal” não pode ficar em branco.');
     }
 
     public function signupWithWrongEmail(FunctionalTester $I): void
@@ -33,6 +36,9 @@ final class SignupCest
                 'SignupForm[username]' => 'tester',
                 'SignupForm[email]' => 'ttttt',
                 'SignupForm[password]' => 'tester_password',
+                'SignupForm[nome_empresa]' => 'Empresa de Teste',
+                'SignupForm[nif]' => 'PT123456780',
+                'SignupForm[morada_fiscal]' => 'Rua de Teste, 1',
             ]
         );
         $I->dontSee('“Nome de utilizador” não pode ficar em branco.', '.invalid-feedback');
@@ -43,16 +49,19 @@ final class SignupCest
     public function signupSuccessfully(FunctionalTester $I): void
     {
         $I->submitForm(
-            $this->formId, 
+            $this->formId,
             [
                 'SignupForm[username]' => 'tester',
                 'SignupForm[email]' => 'tester.email@example.com',
                 'SignupForm[password]' => 'tester_password',
+                'SignupForm[nome_empresa]' => 'Empresa de Teste',
+                'SignupForm[nif]' => 'PT123456789',
+                'SignupForm[morada_fiscal]' => 'Rua de Teste, 1',
             ],
         );
 
         $I->seeRecord(
-            User::class, 
+            User::class,
             [
                 'username' => 'tester',
                 'email' => 'tester.email@example.com',

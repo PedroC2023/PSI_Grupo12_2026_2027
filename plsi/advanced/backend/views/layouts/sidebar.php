@@ -45,6 +45,12 @@ $identity = Yii::$app->user->identity;
                         'url' => ['/user/index'],
                         'visible' => Yii::$app->user->can('readUtilizadores'),
                     ],
+                    [
+                        'label' => 'Subscrições e faturação',
+                        'icon' => 'file-invoice-dollar',
+                        'url' => ['/subscription/index'],
+                        'visible' => Yii::$app->user->can('manageSubscricoes'),
+                    ],
                 ],
             ]) ?>
         </nav>
