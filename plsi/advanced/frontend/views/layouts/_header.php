@@ -38,6 +38,8 @@ $route = Yii::$app->controller->route;
                     <a href="<?= Url::to(['/site/login']) ?>" class="nav-item nav-link <?= $route === 'site/login' ? 'active' : '' ?>">Área de cliente</a>
                 <?php else: ?>
                     <a href="<?= Url::to(['/subscription/index']) ?>" class="nav-item nav-link <?= str_starts_with($route, 'subscription/') ? 'active' : '' ?>">A minha subscrição</a>
+                    <a href="<?= Url::to(['/zona/index']) ?>" class="nav-item nav-link <?= str_starts_with($route, 'zona/') ? 'active' : '' ?>">Zonas</a>
+                    <a href="<?= Url::to(['/contador/index']) ?>" class="nav-item nav-link <?= str_starts_with($route, 'contador/') ? 'active' : '' ?>">Contadores</a>
                     <?= Html::a(
                         'Terminar sessão (' . Html::encode(Yii::$app->user->identity?->username) . ')',
                         ['/site/logout'],

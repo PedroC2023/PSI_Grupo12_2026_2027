@@ -46,6 +46,18 @@ $identity = Yii::$app->user->identity;
                         'visible' => Yii::$app->user->can('readUtilizadores'),
                     ],
                     [
+                        'label' => 'Atribuição',
+                        'icon' => 'users',
+                        'url' => ['/atribuicao/index'],
+                        'visible' => Yii::$app->user->can('readUtilizadores'),
+                    ],
+                    [
+                        'label' => 'Agendamento',
+                        'icon' => 'users',
+                        'url' => ['/agendamento/index'],
+                        'visible' => Yii::$app->user->can('readUtilizadores'),
+                    ],
+                    [
                         'label' => 'Subscrições e faturação',
                         'icon' => 'file-invoice-dollar',
                         'url' => ['/subscription/index'],

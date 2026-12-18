@@ -173,8 +173,16 @@ $selectedPlanId = $subscription === null
 
                     <fieldset class="client-counter-picker">
                         <legend>Contadores a associar <span>(selecione até ao limite do plano)</span></legend>
+                        <p class="small">
+                            <?= Html::a('Gerir zonas', ['zona/index']) ?> ·
+                            <?= Html::a('Gerir contadores', ['contador/index']) ?>
+                        </p>
                         <?php if ($counters === []): ?>
-                            <p>A sua empresa ainda não tem contadores registados.</p>
+                            <p>
+                                A sua empresa ainda não tem contadores registados.
+                                <?= Html::a('Criar zonas', ['zona/index']) ?> e depois
+                                <?= Html::a('registar contadores', ['contador/index']) ?>.
+                            </p>
                         <?php else: ?>
                             <div class="client-counter-grid">
                                 <?php foreach ($counters as $counter): ?>
